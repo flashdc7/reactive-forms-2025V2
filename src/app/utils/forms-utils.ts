@@ -46,11 +46,13 @@ export class FormUtils{
         case 'emailTaken':
           return `El correo electrónico ya esta registrado`
 
+        case 'striderTaken':
+          return ` ya esta siendo usado por otro usuario`
+
         case 'pattern':
           if( errors['pattern'].requiredPattern === this.emailPattern){
             return 'El correo electrónico no es permitido...'
           }
-
           return 'Error de patrón contra expresión regular'
 
         default:
@@ -109,6 +111,18 @@ export class FormUtils{
     }
 
     return null
+  }
+
+  static notStrider(control: AbstractControl): ValidationErrors | null{
+    const formValue= control.value
+    if(formValue.toLowerCase() === 'strider'){
+      return{
+        striderTaken: true
+      }
+    }
+
+
+    return null;
   }
 
 }

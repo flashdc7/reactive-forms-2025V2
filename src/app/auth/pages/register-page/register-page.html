@@ -50,7 +50,7 @@
                            formControlName="username">
                     @if (formUtils.isInvalidField(myForm, "username")) {
                       <span class="form-text text-danger">
-                           El username no puede ser Strider
+                           El usuario {{myForm.controls['username'].value}} {{ formUtils.getFieldError(myForm, 'username') }}
                       </span>
                     }
                 </div>
